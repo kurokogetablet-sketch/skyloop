@@ -1,4 +1,4 @@
-"""SkyLoop 第3巻用。scripts/build_release.py に置き、Python 3.9 以降で実行。"""
+"""SkyLoop RPG版 第3巻用。scripts/build_release.py に置き、Python 3.9 以降で実行。"""
 import argparse
 import hashlib
 from pathlib import Path
@@ -6,13 +6,15 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "dist" / "SkyLoop-vol3-MIT.zip"
+OUTPUT = ROOT / "dist" / "SkyLoop-RPG-vol3-MIT.zip"
 
-# ZIP 内の SkyLoop/ からの相対パス → リポジトリ内の候補（左から優先）。
+# ZIP 内の SkyLoop-RPG/ からの相対パス → リポジトリ内の候補（左から優先）。
 # 個人の shortcut.png や .env などを入れないため、対象を明示する。
 GAME_FILES = (
     "game.py", "check_screen.py", "shortcut.py", "start.bat",
     "art/bot.png", "art/sky.ico", "art/sky.png", "art/sprout.png",
+    "art/blade.png", "art/chest.png", "art/heart.png", "art/logo.png",
+    "art/hit.wav", "art/select.wav", "art/victory.wav",
     "battle_start.png", "button.png", "close.png", "event.png",
     "home.png", "levelup.png", "missing_button.png", "result.png", "screen.png",
 )
@@ -50,9 +52,18 @@ def read_sources():
                 b"Permission is hereby granted", b"SkyLoop contributors",
                 b'THE SOFTWARE IS PROVIDED "AS IS"')):
             errors.append("LICENSE の MIT 許諾文・著作権表示・免責条項を確認してください。")
-        if name.endswith(".bat"):
-            data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
-        contents["SkyLoop/" + name] = data
+        if name.endswith((".bat", ".txt", ".py")) or name == "LICENSE":
+            data = data.replace(b"\r\n", b"\n")
+            if name.endswith((".bat", ".txt")):
+                data = data.replace(b"\n", b"\r\n")
+        if name.endswith(".png") and not data.startswith(b"\x89PNG\r\n\x1a\n"):
+            errors.append(f"PNG形式を確認してください: {path}")
+        if name.endswith(".wav") and (data[:4] != b"RIFF" or data[8:12] != b"WAVE"):
+            errors.append(f"WAV形式を確認してください: {path}")
+        contents["SkyLoop-RPG/" + name] = data
+    for first, second in (("button.png", "battle_start.png"), ("screen.png", "result.png")):
+        if contents.get("SkyLoop-RPG/" + first) != contents.get("SkyLoop-RPG/" + second):
+            errors.append(f"第１巻の画像と一致しません: {first} / {second}")
     if errors:
         raise ValueError("\n".join(errors))
     return contents
@@ -79,7 +90,7 @@ def build(contents):
         with zipfile.ZipFile(temp, "w") as archive:
             for name, data in contents.items():
                 # 更新時刻と権限を固定。入力が同じなら同一環境で再現可能。
-                info = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+                info = zipfile.ZipInfo(name, (2026, 12, 21, 23, 46, 40))
                 info.create_system = 3
                 info.external_attr = 0o100644 << 16
                 archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)

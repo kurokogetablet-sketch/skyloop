@@ -16,8 +16,8 @@ def main():
 $ErrorActionPreference = 'Stop'
 $desktop = [Environment]::GetFolderPath('DesktopDirectory')
 if (!$desktop) { throw 'Desktop not found' }
-$file = Join-Path $desktop 'Sky Loop.lnk'
-if (Test-Path -LiteralPath $file) { throw 'Sky Loop.lnk already exists' }
+$file = Join-Path $desktop 'Sky Loop RPG.lnk'
+if (Test-Path -LiteralPath $file) { throw 'Sky Loop RPG.lnk already exists' }
 $link = (New-Object -ComObject WScript.Shell).CreateShortcut($file)
 $link.TargetPath = $env:SKY_PY
 $link.WorkingDirectory = $env:SKY_FOLDER
@@ -27,7 +27,7 @@ $link.Save()
 """
     subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-Command",command],
                    env=dict(os.environ, SKY_FOLDER=str(folder), SKY_PY=str(exe)),check=True)
-    print("デスクトップに Sky Loop を作成しました。")
+    print("デスクトップに Sky Loop RPG を作成しました。")
 
 if __name__ == "__main__":
     main()

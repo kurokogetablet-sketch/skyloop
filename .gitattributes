@@ -12,3 +12,5 @@
 *.png binary
 *.ico binary
 *.zip binary
+*.wav binary
+*.html text eol=lf
