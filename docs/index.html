@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="『Pythonによる画面操作自動化入門』の練習用ゲーム SkyLoop と第3巻のサンプルコードを無料でダウンロード。Windows 11 向け。">
+<title>SkyLoop ｜ Pythonによる画面操作自動化入門　教材配布ページ</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIUAAACFCAYAAAB12js8AAACs0lEQVR4nO3dvYpVVxiA4TMi1jZq2pSJkFYQWxuL3EAgVcgFpEi8gBTRwgsQK8EbsLBOEQJpA4mlbX4aaxtzAa97FStz9izPPE+7OHv2wMuCj3X2PmeHS+zmp3ffz3zunze/np33vazkykXfAOsRBSEKQhSEKAhRECc9Wh0O47Hz76fXpq5569t3m2unMK7aKQhREKIgREGIghAF8dGPT/+HU9IPs1MQoiBEQYiCEAUhCuLqRd/Aqk597ByxUxCiIERBiIIQBSEKYqmxa/bU8tTtPR7bKQhREKIgREGIghAFsftIOny288/ne97KUh69/Gtz7cnD7zfXjjGu2ikIURCiIERBiIIQBXGUL+7uPXbe+vzrc7/mZWanIERBiIIQBSEKQhTE7s+Sjk4Df/jyk8212bHzzu8vNtd+++KrZa454ou7XDhREKIgREGIghAFIQpCFIQoCFEQoiBEQYiCWOpZ0u9+ejx1zdGzlqfAKSkXThSEKAhREKIgREGc/fvgwbm/5fbGq1dTI9QxxtWV7P2aoll2CkIUhCgIURCiIERBDMegY4yrl9nt1283144xkg5fM/X02ubn7BSEKAhREKIgREGIgpg+JT3GSejI9Jt6f/lme+3es82llX6UZXa0HDm7//PmfdopCFEQoiBEQYiCEAVxdXa0HJn9EZjRW3VHayv9nunofx+Nq3uPnSN2CkIUhCgIURCiIERBLPUjMMe55o/bS5MnoSN/fHZ9c+32YW7snB0tZ9kpCFEQoiBEQYiCEAWx1Bt3T8HsSajXG7E0URCiIERBiIIQBbHMGHQ4zL9xd/bZzr3/3sfCTkGIghAFIQpCFIQoiKVOSWefCR09Zzr9/ObO97ISOwUhCkIUhCgIURCiIHZ/lnRkNM7tbaV72ZudghAFIQpCFIQoCFEQ/wEH96RFr9Q7dwAAAABJRU5ErkJggg==">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+:root{--navy:#15223e;--teal:#086459;--mint:#71efd2;--orange:#ffab65;--line:#ced6d5;--paper:#faf9f3}
+body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.85 "Yu Gothic Medium","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif}
+a{color:var(--teal);text-underline-offset:4px}button,a{touch-action:manipulation}button{cursor:pointer;color:inherit;font:inherit}button:disabled{cursor:wait}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #de5b1e;outline-offset:4px}
+.wrap{width:min(1100px,90%);margin:auto}header,.flex,nav,.brand,.cta,.controls,.bar{display:flex;align-items:center}header,.flex,.bar{justify-content:space-between}
+header{min-height:84px;gap:12px}.brand{gap:10px;font:900 23px Arial,sans-serif;letter-spacing:-1px}.brand img{width:42px;image-rendering:pixelated}nav{gap:30px;font-weight:bold;font-size:14px}nav a,.brand{color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{background:var(--navy);color:white;background-image:radial-gradient(#263650 1px,transparent 1px);background-size:19px 19px;border-bottom:6px solid #314565}
+.flex{gap:5%;padding:64px 0 69px}.intro{width:43%}.tag,.eyebrow,.bar,.meta,.count{font:700 13px/1.5 Consolas,monospace;letter-spacing:.07em}
+.tag{color:var(--mint);font-size:14px;letter-spacing:.035em}
+h1{margin:18px 0 8px;font:900 clamp(64px,7.3vw,94px)/1 Arial,sans-serif;letter-spacing:-.075em;color:#fff6dc;text-shadow:0 5px #814944}
+h1 span{color:var(--orange)}.subtitle{font-size:20px;font-weight:bold;letter-spacing:.08em}p{margin:10px 0}.intro p{margin:20px 0 25px;color:#e0e6f3}
+.cta{background:var(--mint);color:var(--navy);padding:15px 23px;gap:13px;width:fit-content;text-decoration:none;font-weight:800;font-size:18px;border-radius:9px;box-shadow:0 5px #297d75}
+.cta:hover,#action:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.meta{margin-top:18px;color:#d1d9e9;letter-spacing:.01em;font-size:12px;overflow-wrap:anywhere}
+#preview{margin:12px 0 0;font-size:13px;color:#ffcd98}
+.demo{width:52%}.machine{border:2px solid #7689a5;border-radius:14px;overflow:hidden;background:#0b162d;box-shadow:0 9px 0 #090f22}
+.bar{padding:12px 18px;color:#dae4f3}.bar span:first-child{color:var(--orange)}.scene{position:relative;background:url(data:image/png;base64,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) center/100% 100%;aspect-ratio:5/2;image-rendering:pixelated;overflow:hidden}
+.scene img{position:absolute;bottom:24%;width:17%;left:17%}.scene .foe{left:62%;width:19%}
+.fight .heroine{animation:dash .75s ease-in-out infinite}.fight .foe{animation:bump .75s ease-in-out infinite}
+@keyframes dash{50%{transform:translate(140%,-15%)}}@keyframes bump{55%{transform:translateX(10%);filter:brightness(1.6)}}
+.controls{padding:16px;justify-content:space-between;gap:10px;min-height:78px;font-size:14px}#action{border:none;background:var(--orange);font-weight:bold;padding:8px 16px;border-radius:5px;white-space:nowrap;color:var(--navy)}
+.demo small{display:block;text-align:center;color:#c6d3e8;margin-top:19px}#reset{background:transparent;border:none;text-decoration:underline;color:#e4edfa;font-size:13px;padding:0 6px}
+section.block{padding:52px 0;border-bottom:1px solid var(--line)}h2,h3{line-height:1.5}h2{margin:5px 0 22px;font-size:clamp(23px,3vw,30px)}h3{font-size:18px;margin:10px 0}.eyebrow{color:var(--teal);letter-spacing:.13em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+article{padding:20px 22px;border:1px solid var(--line);border-top:4px solid var(--teal);background:#fff;border-radius:6px}
+article p,details p,.note{font-size:15px}article p{margin:0}.count{color:var(--teal)}
+code{font:600 .94em/1.6 Consolas,monospace;background:#e6eeeb;padding:2px 5px;overflow-wrap:anywhere}pre{background:var(--navy);color:white;padding:12px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;border-radius:6px}
+.note{margin:20px 0 0;background:#fff0d9;border-left:4px solid #e88737;padding:13px 17px}
+.row{display:grid;grid-template-columns:125px 210px 1fr;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding:15px 0}
+kbd{font:700 15px monospace;background:var(--navy);color:white;border-radius:4px;padding:4px 9px;margin-right:7px}
+details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:bold}details p{max-width:850px}footer{padding:26px 0 44px;font-size:14px}footer pre{font:13px/1.6 monospace}small{font-size:13px}dialog{max-width:min(480px,92%);border:0;border-radius:12px;padding:26px;color:var(--navy)}dialog::backdrop{background:#0a1633ac}dialog button{padding:7px 22px;background:var(--navy);color:white;border:0;border-radius:6px}
+@media(max-width:880px){.flex{display:block;padding:36px 0}.intro,.demo{width:100%}.demo{margin:36px auto 0;max-width:600px}.grid{grid-template-columns:1fr;gap:14px}.row{grid-template-columns:100px 1fr;gap:7px}.row span{grid-column:1/-1}nav{gap:13px;font-size:13px}.brand{font-size:20px}header{min-height:70px}.brand img{width:32px}section.block{padding:36px 0}}
+@media(max-width:540px){nav a:nth-child(2){display:none}.tag{font-size:12px}.controls{font-size:12px;padding:10px}#action{padding:8px 10px}.bar{font-size:11px;padding:10px}.demo small{font-size:12px}.cta{font-size:16px}.subtitle{font-size:17px}h1{font-size:64px}.intro p{font-size:15px}.meta{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene img{animation:none!important}}
+</style>
+</head>
+<body id="top">
+<header class="wrap"><a class="brand" href="#top"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIUAAACFCAYAAAB12js8AAACs0lEQVR4nO3dvYpVVxiA4TMi1jZq2pSJkFYQWxuL3EAgVcgFpEi8gBTRwgsQK8EbsLBOEQJpA4mlbX4aaxtzAa97FStz9izPPE+7OHv2wMuCj3X2PmeHS+zmp3ffz3zunze/np33vazkykXfAOsRBSEKQhSEKAhRECc9Wh0O47Hz76fXpq5569t3m2unMK7aKQhREKIgREGIghAF8dGPT/+HU9IPs1MQoiBEQYiCEAUhCuLqRd/Aqk597ByxUxCiIERBiIIQBSEKYqmxa/bU8tTtPR7bKQhREKIgREGIghAFsftIOny288/ne97KUh69/Gtz7cnD7zfXjjGu2ikIURCiIERBiIIQBXGUL+7uPXbe+vzrc7/mZWanIERBiIIQBSEKQhTE7s+Sjk4Df/jyk8212bHzzu8vNtd+++KrZa454ou7XDhREKIgREGIghAFIQpCFIQoCFEQoiBEQYiCWOpZ0u9+ejx1zdGzlqfAKSkXThSEKAhREKIgREGc/fvgwbm/5fbGq1dTI9QxxtWV7P2aoll2CkIUhCgIURCiIERBDMegY4yrl9nt1283144xkg5fM/X02ubn7BSEKAhREKIgREGIgpg+JT3GSejI9Jt6f/lme+3es82llX6UZXa0HDm7//PmfdopCFEQoiBEQYiCEAVxdXa0HJn9EZjRW3VHayv9nunofx+Nq3uPnSN2CkIUhCgIURCiIERBLPUjMMe55o/bS5MnoSN/fHZ9c+32YW7snB0tZ9kpCFEQoiBEQYiCEAWx1Bt3T8HsSajXG7E0URCiIERBiIIQBbHMGHQ4zL9xd/bZzr3/3sfCTkGIghAFIQpCFIQoiKVOSWefCR09Zzr9/ObO97ISOwUhCkIUhCgIURCiIHZ/lnRkNM7tbaV72ZudghAFIQpCFIQoCFEQ/wEH96RFr9Q7dwAAAABJRU5ErkJggg==">SkyLoop</a><nav aria-label="ページ内"><a href="#start">始め方</a><a href="#books">各巻の練習</a><a href="#faq">よくある質問</a></nav></header>
+<main>
+<section class="hero"><div class="wrap flex">
+<div class="intro"><div class="tag">『Pythonによる画面操作自動化入門』公式教材</div>
+<h1>Sky<span>Loop</span></h1><div class="subtitle">夕映えの浮島</div>
+<p>ボタンを探して、クリック。戦闘が終わったら、もう一度。小さなゲームで、画像認識から起動・終了までの自動操作を練習できます。</p>
+<a class="cta" id="download" href="#start"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>教材をダウンロード（無料）</a>
+<div class="meta">v1.0.0　/　SkyLoop-vol3-MIT.zip　/　約 64 KB</div>
+<div id="preview" hidden>ローカルプレビュー中。配布リンクは公開後に有効になります。</div>
+<noscript>配布リンクの表示には JavaScript を有効にしてください。</noscript>
+</div>
+<div class="demo"><div class="machine">
+<div class="bar"><span>▶ PLAY DEMO</span><span id="score">勝利 000　 LV 01　 宝箱 00</span></div>
+<div id="scene" class="scene" role="img" aria-label="夕焼けの山でロボットと草原の番人が向かい合う"><img class="heroine" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIUAAACFCAYAAAB12js8AAACs0lEQVR4nO3dvYpVVxiA4TMi1jZq2pSJkFYQWxuL3EAgVcgFpEi8gBTRwgsQK8EbsLBOEQJpA4mlbX4aaxtzAa97FStz9izPPE+7OHv2wMuCj3X2PmeHS+zmp3ffz3zunze/np33vazkykXfAOsRBSEKQhSEKAhRECc9Wh0O47Hz76fXpq5569t3m2unMK7aKQhREKIgREGIghAF8dGPT/+HU9IPs1MQoiBEQYiCEAUhCuLqRd/Aqk597ByxUxCiIERBiIIQBSEKYqmxa/bU8tTtPR7bKQhREKIgREGIghAFsftIOny288/ne97KUh69/Gtz7cnD7zfXjjGu2ikIURCiIERBiIIQBXGUL+7uPXbe+vzrc7/mZWanIERBiIIQBSEKQhTE7s+Sjk4Df/jyk8212bHzzu8vNtd+++KrZa454ou7XDhREKIgREGIghAFIQpCFIQoCFEQoiBEQYiCWOpZ0u9+ejx1zdGzlqfAKSkXThSEKAhREKIgREGc/fvgwbm/5fbGq1dTI9QxxtWV7P2aoll2CkIUhCgIURCiIERBDMegY4yrl9nt1283144xkg5fM/X02ubn7BSEKAhREKIgREGIgpg+JT3GSejI9Jt6f/lme+3es82llX6UZXa0HDm7//PmfdopCFEQoiBEQYiCEAVxdXa0HJn9EZjRW3VHayv9nunofx+Nq3uPnSN2CkIUhCgIURCiIERBLPUjMMe55o/bS5MnoSN/fHZ9c+32YW7snB0tZ9kpCFEQoiBEQYiCEAWx1Bt3T8HsSajXG7E0URCiIERBiIIQBbHMGHQ4zL9xd/bZzr3/3sfCTkGIghAFIQpCFIQoiKVOSWefCR09Zzr9/ObO97ISOwUhCkIUhCgIURCiIHZ/lnRkNM7tbaV72ZudghAFIQpCFIQoCFEQ/wEH96RFr9Q7dwAAAABJRU5ErkJggg==" alt=""><img class="foe" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJMAAAB3CAYAAAAHMHKBAAACjklEQVR4nO3dMU4VQRzAYSCcgd6eE9jaWBhLD4CNtyDewgYPoJ2xsLHUwpre3jMY9QRvislvl1n8vpa8xxJ+TPKft8yen/3Hrp48/Tvzul8/v5+vci0jW1znyMWe34zHTUxkxERGTGTEREZMZC4f+gK2Nhq5396/OPm6jz9O/53d35zlY/zoWkZurz/HVzLPykRGTGTEREZMZMRERkxkdv1UeTWjbYPr9y+n3vP+5tPJr81vRZx+z73vDBixMpERExkxkRETGTGREROZZcbK1cze4D/aUhiN+CMrjf8jViYyYiIjJjJiIiMmMmIic4iRczUrnVGwEisTGTGRERMZMZERExkxkXkUo+oWR/it5ChbClYmMmIiIyYyYiIjJjJiIrPUMYSzI/7sEX5HcXs9d+yhJxRwWGIiIyYyYiIjJjJiIrP7p9GzTwx4c/Fq6vu9+/Nh6nV7Gx1DOGvv4wutTGTEREZMZMRERkxkxERmk62BLcb/o4z4I1uM/7O22DZY56fj8MRERkxkxERGTGTERGZ6a2B2/N/CSiP3YzC7beC3QEZMZMRERkxkxERGTGR2P2tgdoyfffDf6GGCs1a6lpVYmciIiYyYyIiJjJjIiInMcGtg9s4An+If3OvTWxhXd6ePRPRbJyMmMmIiIyYyYiIjJjLTdw3sPf6v9In7SteyEisTGTGRERMZMZERExkxkbkc3RmwxQj89feXqdc9u3weX8k2jvLz3X/r39PKREZMZMRERkxkxERGTGR2P2vgKCP+rMcw4s+yMpERExkxkRETGTGREROZ4RMKRncUjP4fnYO784QCHpiYyIiJjJjIiImMmMhs8vBCjm00/o9YmciIiYyYyIiJjJjIiInMP2+kftw4FYrRAAAAAElFTkSuQmCC" alt=""></div>
+<div class="controls"><span id="message" aria-live="polite">草原の番人が現れた！</span><button id="action" type="button">戦闘開始</button></div>
+</div><small>ブラウザで試せる操作見本です。<button id="reset">最初から</button></small></div>
+</div></section>
+<section class="wrap block" id="start"><div class="eyebrow">01　/　QUICK START</div><h2>まずは、手で１戦してみよう</h2>
+<p>Windows 11 と Python 3.9 以降（Tkinter 付き）を用意してください。ゲーム単体は追加ライブラリなしで動きます。</p>
+<div class="grid">
+<article><div class="count">STEP 01</div><h3>ZIP をすべて展開</h3><p>ダウンロードした ZIP を右クリックして「すべて展開」を選びます。展開先の <code>SkyLoop</code> フォルダーを開きます。</p></article>
+<article><div class="count">STEP 02</div><h3>ゲームを起動</h3><p><code>start.bat</code> をダブルクリック。約３秒後にホームが表示されます。最初は「F2　周回」が選ばれています。</p></article>
+<article><div class="count">STEP 03</div><h3>勝利数を確認</h3><p>「戦闘開始」を押し、約４秒待って「戦闘結果」を押します。右上の勝利数が <strong>001</strong> になれば成功です。</p></article>
+</div>
+<p class="note"><strong>自動操作を試す前に</strong>　このページと画像のプレビューを閉じて、ゲーム全体をメイン画面に表示してください。自動操作中はマウスが動きます。停止するときは実行中のターミナルで <code>Ctrl + C</code> を押します。</p>
+</section>
+<section class="wrap block" id="books"><div class="eyebrow">02　/　PRACTICE</div><h2>読んでいる巻に合わせて練習</h2>
+<p>第１〜３巻で共通のゲームを使います。ZIP にはゲーム本体、画像素材、説明書、第３巻のサンプルコード７本が入っています。</p>
+<div class="row"><b>第１巻</b><strong><kbd>F1</kbd>基本</strong><span><code>button.png</code> をクリックし、<code>screen.png</code> の出現を待ちます。</span></div>
+<div class="row"><b>第２巻</b><strong><kbd>F2</kbd>周回</strong><span>２戦目はレベルアップ、３戦目はイベント、４戦目は両方が出ます。</span></div>
+<div class="row"><b>第３巻</b><strong><kbd>F3</kbd>起動・終了</strong><span>ショートカットから起動し、３戦後に終了するところまで試します。</span></div>
+<details><summary>画像認識の準備と動作確認</summary><p>展開した <code>SkyLoop</code> フォルダーでターミナルを開き、必要なライブラリを入れます。</p><pre>python -m pip install pyautogui pillow opencv-python</pre><p>ゲームを起動し、次を実行してください。約３秒後から約30秒間、画面に見つかった画像名が表示されます。この確認プログラムはクリックしません。</p><pre>python check_screen.py</pre></details>
+<details><summary>第３巻の準備とサンプルコードの使い方</summary><p>先にフォルダーの置き場所を決め、そこで次のコマンドを１回実行します。デスクトップに Sky Loop のショートカットができます。</p><pre>python shortcut.py</pre><p>本の第１章に沿って、選択を外したアイコンと名前を切り取り、<code>shortcut.png</code> として <code>game.py</code> の隣に保存します。これは自分の画面で用意する画像です。</p><p>ゲームを閉じてから <code>python vol3_1.py</code> を実行し、マウスが正しい位置へ移動することを確認してください。第２〜６章はそれぞれの実験です。第７章の <code>vol3_7.py</code> は実際にクリックし、ゲームの起動から終了までを行います。</p></details>
+</section>
+<section class="wrap block" id="faq"><div class="eyebrow">03　/　HELP</div><h2>よくある質問</h2>
+<details><summary>スマートフォンでも遊べますか？</summary><p>ページ上の操作見本はスマートフォンでも試せます。書籍のプログラムは Windows 11 のパソコンで実行してください。パソコンで同じページを開くには、このページの URL を共有してください。</p></details>
+<details><summary>起動してもすぐに画面が消えます。</summary><p>ゲームのフォルダーで <code>python -m tkinter</code> を実行し、小さなウィンドウが開くか確認します。続いて <code>python game.py</code> を実行すると、起動時のメッセージを読めます。</p></details>
+<details><summary>ボタンが見えているのに検出できません。</summary><p>ほかの画面が重なっていないか確認してください。表示倍率を100%にしてゲームと自動操作プログラムを起動し直し、<code>check_screen.py</code> で再確認します。</p></details>
+<details><summary>ダウンロードできないときは？</summary><p>リリースの添付ファイル一覧で <code>SkyLoop-vol3-MIT.zip</code> を選んでください。自動生成される Source code の ZIP とは別です。</p><a id="release" hidden>v1.0.0 の添付ファイルを見る →</a></details>
+</section></main>
+<footer class="wrap"><details><summary>更新履歴・正誤情報</summary><p>v1.0.0　初版教材。第１〜３巻対応のゲームと第３巻のサンプルコードを収録。掲載中の訂正はありません。</p></details>
+<details><summary>教材の利用条件　／　MIT License</summary><p>ゲーム、同梱素材、サンプルコードは商用利用、改変、再配布ができます。再配布の際は同梱の LICENSE を添えてください。同人誌の本文と解説図は対象外です。</p><pre lang="en">MIT License
+
+Copyright (c) 2026 SkyLoop contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+<p><small>© 2026 SkyLoop contributors</small>　<a href="#top">ページ上部へ ↑</a></p></footer>
+<dialog id="local"><h2>公開前のプレビュー</h2><p>このページを GitHub Pages のプロジェクトサイトに置くと、ダウンロードボタンが次のファイルを指します。</p><pre>v1.0.0 / SkyLoop-vol3-MIT.zip</pre><p>実際の配布にはリリースの公開も必要です。</p><form method="dialog"><button>閉じる</button></form></dialog>
+<script>
+const byId=id=>document.getElementById(id);
+// 独自ドメインで運用する場合だけ「所有者/リポジトリ名」を指定する。
+const fixedRepo='';
+const host=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+const project=location.pathname.split('/')[1];
+const repo=fixedRepo || (host && /^[a-z0-9_.-]+$/i.test(project) && project!=='index.html' ? host[1]+'/'+project : '');
+if(repo){
+ const base='https://github.com/'+repo+'/releases/';
+ byId('download').href=base+'download/v1.0.0/SkyLoop-vol3-MIT.zip';
+ byId('release').href=base+'tag/v1.0.0';
+ byId('release').hidden=false;
+}else{
+ byId('preview').hidden=false;
+ byId('download').onclick=e=>{e.preventDefault();byId('local').showModal()};
+}
+let wins=0,level=1,chests=0,queue=[],timer;
+const action=byId('action');
+const states={home:['草原の番人が現れた！','戦闘開始'],battle:['草原の番人と戦っています…','戦闘中'],level:['レベルが上がった！','レベルアップ'],event:['宝箱を発見！','イベント'],result:['勝利！　結果を確認しよう','戦闘結果']};
+let state='home';
+function show(next){
+ state=next;
+ byId('scene').classList.toggle('fight',state==='battle');
+ byId('message').textContent=states[state][0];
+ action.textContent=states[state][1];
+ action.disabled=state==='battle';
+ byId('score').textContent='勝利 '+String(wins).padStart(3,'0')+'　 LV '+String(level).padStart(2,'0')+'　 宝箱 '+String(chests).padStart(2,'0');
+}
+action.onclick=()=>{
+ if(state==='home'){
+   queue=[[],['level'],['event'],['level','event']][wins%4].concat('result');
+   show('battle'); timer=setTimeout(()=>show(queue.shift()),4000);
+ }else if(state==='result'){wins++;show('home')}
+ else if(state==='level'||state==='event'){if(state==='level')level++;else chests++;show(queue.shift())}
+};
+byId('reset').onclick=()=>{clearTimeout(timer);wins=chests=0;level=1;queue=[];show('home')};
+</script></body></html>

@@ -1,0 +1,14 @@
+# デフォルト
+* text=auto
+
+# Python
+*.py text eol=lf
+
+# Windows向けファイル
+*.bat text eol=crlf
+*.txt text eol=crlf
+
+# バイナリファイル
+*.png binary
+*.ico binary
+*.zip binary
